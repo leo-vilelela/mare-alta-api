@@ -3,7 +3,6 @@ server:
 
 spring:
   datasource:
-#    url: ${DB_URL:jdbc:postgresql://localhost:5432/mare_alta_nautica}
     url: ${DB_URL:jdbc:postgresql://base-postgresql-bmc4.kymus.app:31128/kymus}
     username: ${DB_USER:kymus}
     password: ${DB_PASSWORD:thgwfztNdHC7cEVsdposdPgZ}
