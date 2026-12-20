@@ -1,0 +1,8 @@
+com\marealta\api\config\CorsConfig.class
+com\marealta\api\controller\PartController.class
+com\marealta\api\entity\Part.class
+com\marealta\api\MareAltaApiApplication.class
+com\marealta\api\repository\PartRepository.class
+com\marealta\api\dto\PartRequest.class
+com\marealta\api\dto\PartResponse.class
+com\marealta\api\service\PartService.class
