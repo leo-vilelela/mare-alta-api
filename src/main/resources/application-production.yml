@@ -4,8 +4,8 @@ server:
 spring:
   datasource:
     url: ${DB_URL:jdbc:postgresql://base-postgresql-bmc4:5432/kymus}
-    username: ${DB_USER:kymus}
-    password: ${DB_PASSWORD:thgwfztNdHC7cEVsdposdPgZ}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
   jpa:
     hibernate:
       ddl-auto: validate
