@@ -9,6 +9,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
+import org.springframework.web.cors.CorsUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
@@ -32,6 +33,11 @@ public class AdminAuthFilter extends OncePerRequestFilter {
 
     String path = request.getRequestURI();
     String method = request.getMethod();
+
+    if (HttpMethod.OPTIONS.matches(method) || CorsUtils.isPreFlightRequest(request)) {
+      chain.doFilter(request, response);
+      return;
+    }
 
     boolean writeToCatalog = (path.equals("/api/parts") || path.startsWith("/api/parts/"))
         && (HttpMethod.POST.matches(method) || HttpMethod.PUT.matches(method)
