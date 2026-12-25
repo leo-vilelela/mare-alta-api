@@ -42,7 +42,7 @@ public class ImageController {
   }
 
   @GetMapping("/{filename}")
-  public ResponseEntity<Resource> get(@PathVariable String filename) {
+  public ResponseEntity<Resource> get(@PathVariable("filename") String filename) {
     Path path = storage.resolve(filename);
     return ResponseEntity.ok()
         .contentType(MediaType.parseMediaType(storage.contentType(path)))
